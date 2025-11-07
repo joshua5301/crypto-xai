@@ -1,8 +1,8 @@
 
 def build_llm_prompt(prediction_value, shap_results) -> str:
     features = shap_results.feature_names
-    shap_dict = dict(zip(features, shap_results.values))
-    feature_value_dict = dict(zip(features, shap_results.data))
+    shap_dict = dict(zip(features, shap_results.values.ravel()))
+    feature_value_dict = dict(zip(features, shap_results.data.ravel()))
 
     def dict_to_text(d: dict) -> str:
         text = ""
